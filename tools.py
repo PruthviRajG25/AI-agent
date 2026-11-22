@@ -2,6 +2,7 @@ from datetime import datetime
 from decimal import Decimal, InvalidOperation
 from xml.etree import ElementTree
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
+from urllib.parse import quote
 
 from Utilities.utilities import log
 from rag import search
@@ -28,9 +29,14 @@ def get_current_date(timezone_name="local"):
 
 
 def get_city_weather(city):
+    city = city.strip()
+    if not city:
+        raise ValueError("City cannot be empty.")
+
     response = requests.get(
-        "https://wttr.in/",
-        params={"format": "3", "q": city},
+        f"https://wttr.in/{quote(city)}",
+        params={"format": "3"},
+        headers={"User-Agent": "curl/8.0"},
         timeout=10,
     )
     response.raise_for_status()
