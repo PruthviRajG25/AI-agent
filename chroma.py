@@ -14,8 +14,8 @@ def main() -> None:
         )
 
     client = chromadb.Client()
-    collection = client.create_collection(name="knowledge_base")
-    collection.add(
+    collection = client.get_or_create_collection(name="knowledge_base")
+    collection.upsert(
         ids=[document.stem for document in documents],
         documents=[
             document.read_text(encoding="utf-8") for document in documents

@@ -107,6 +107,8 @@ def convert_currency(amount, from_currency, to_currency):
     """Convert an amount using the latest Frankfurter exchange rate."""
     try:
         value = Decimal(str(amount))
+        if not value.is_finite():
+            raise InvalidOperation
     except (InvalidOperation, ValueError) as error:
         raise ValueError("amount must be a valid number.") from error
     if value < 0:

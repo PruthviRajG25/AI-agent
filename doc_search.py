@@ -24,16 +24,26 @@ def get_embedding(text):
 
 #Get the cosine similarity between two vectors
 def cosine_similarity(A, B):
-    dot_prod = numpy.dot(A, B)
-    norm_a = numpy.linalg.norm(A)
-    norm_b = numpy.linalg.norm(B)
-    return dot_prod / (norm_a * norm_b)
+    vector_a = numpy.asarray(A, dtype=float)
+    vector_b = numpy.asarray(B, dtype=float)
+    if vector_a.ndim != 1 or vector_b.ndim != 1:
+        raise ValueError("Embeddings must be one-dimensional.")
+    if vector_a.shape != vector_b.shape:
+        raise ValueError("Embeddings must have the same dimensions.")
+    norm_a = numpy.linalg.norm(vector_a)
+    norm_b = numpy.linalg.norm(vector_b)
+    if norm_a == 0 or norm_b == 0:
+        return 0.0
+    return float(numpy.dot(vector_a, vector_b) / (norm_a * norm_b))
 
 
 #Load the documents
 def load_documents(folder=KB_FOLDER):
     documents = []
     
+    if not os.path.isdir(folder):
+        return documents
+
     for filename in sorted(os.listdir(folder)):
         if not filename.endswith(".txt"):
             continue

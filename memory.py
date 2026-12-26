@@ -22,7 +22,7 @@ def save_chat(path, messages):
     os.makedirs(CHAT_FOLDER, exist_ok=True)
 
     if path is None:
-        fileName = datetime.now().strftime("%Y-%m-%d_%H-%M-%S-%d")
+        fileName = datetime.now().strftime("%Y-%m-%d_%H-%M-%S-%f")
         path = os.path.join(CHAT_FOLDER, f"{fileName}.json")
 
     first_user_message = next(
@@ -50,8 +50,11 @@ def save_chat(path, messages):
 
 # Load one chat. Returns None if the file is missing, broken or not a chat.
 def load_chat(path):
-    with open(path, "r", encoding="utf-8") as f:
-        data = json.load(f)
+    try:
+        with open(path, "r", encoding="utf-8") as f:
+            data = json.load(f)
+    except (OSError, json.JSONDecodeError):
+        return None
 
     if not isinstance(data, dict) or not isinstance(data.get("messages"), list):
         return None

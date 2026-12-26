@@ -38,7 +38,8 @@ for s in documents:
     embeddings.append(embedding)
 
 
-chroma = chromadb.PersistentClient(path="./chromadbStorage")
+storage_path = Path(__file__).parent / "chromadbStorage"
+chroma = chromadb.PersistentClient(path=str(storage_path))
 
 zorvex_collection = chroma.get_or_create_collection(
     name="zorvex_technology",
